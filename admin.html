@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - Attendance Management</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./admin-style.css">
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Background with overlay -->
+    <div class="bg-overlay"></div>
+    
+    <!-- Header -->
+    <header class="admin-header">
+      <div class="header-content">
+        <div class="brand">
+          <div class="logo">AM</div>
+          <div>
+            <h1>Admin Dashboard</h1>
+            <p>Manage Employee Attendance</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="user-info">Welcome, <span id="adminName"></span></span>
+          <button id="logoutBtn" class="btn btn-danger">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+      <!-- Statistics Cards -->
+      <section class="stats-section">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-info">
+            <div class="stat-value" id="statTotalEmployees">0</div>
+            <div class="stat-label">Total Employees</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-info">
+            <div class="stat-value" id="statCheckedInToday">0</div>
+            <div class="stat-label">Checked In Today</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⏰</div>
+          <div class="stat-info">
+            <div class="stat-value" id="statPresentNow">0</div>
+            <div class="stat-label">Currently Present</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <div class="stat-info">
+            <div class="stat-value" id="statTotalHours">0</div>
+            <div class="stat-label">Total Hours Today</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters and Actions -->
+      <section class="filters-section">
+        <div class="panel">
+          <h2>Filters & Actions</h2>
+          <div class="filters-grid">
+            <div class="filter-group">
+              <label>Search Employee</label>
+              <input type="text" id="searchEmployee" placeholder="Search by name or email">
+            </div>
+            <div class="filter-group">
+              <label>Date</label>
+              <input type="date" id="filterDate">
+            </div>
+            <div class="filter-group">
+              <label>Status</label>
+              <select id="filterStatus">
+                <option value="all">All</option>
+                <option value="Present">Present</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Employee</label>
+              <select id="filterEmployee">
+                <option value="">All Employees</option>
+              </select>
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button id="exportBtn" class="btn btn-primary">Export CSV</button>
+            <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Employees List -->
+      <section class="employees-section">
+        <div class="panel">
+          <h2>Employees</h2>
+          <div class="table-wrapper">
+            <table id="employeesTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Joined</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="employeesTableBody">
+                <!-- Employees will be loaded here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Attendance Records -->
+      <section class="attendance-section">
+        <div class="panel">
+          <h2>Attendance Records</h2>
+          <div class="table-wrapper">
+            <table id="attendanceTable">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Date</th>
+                  <th>Check-In</th>
+                  <th>Check-Out</th>
+                  <th>Hours</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody">
+                <!-- Records will be loaded here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./admin-app.js"></script>
+</body>
+</html>
+
+

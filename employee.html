@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" 
+    content="default-src 'self' http://localhost:3000 http://127.0.0.1:3000;
+             script-src 'self' 'unsafe-inline' 'unsafe-eval';
+             style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+             font-src 'self' https://fonts.gstatic.com data:;
+             img-src 'self' data: blob:;
+             connect-src 'self' http://localhost:3000 http://127.0.0.1:3000;">
+    <title>Employee Dashboard - Attendance Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="employee-style.css">
+</head>
+<body>
+  <div class="employee-container">
+    <header class="employee-header">
+        <div class="header-content">
+            <div class="brand">
+                <div class="logo">AM</div>
+                <div>
+                    <h1>Employee Dashboard</h1>
+                    <p>Track your attendance and working hours</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <span class="user-info">Welcome, <span id="employeeName">User</span></span>
+                <button id="logoutBtn" class="btn btn-outline">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="employee-main">
+        <section class="action-panel">
+            <h2>Mark Attendance</h2>
+            <div class="action-buttons">
+                <button id="checkInBtn" class="btn btn-primary">
+                    <i class="fas fa-fingerprint"></i> Check In
+                </button>
+                <button id="checkOutBtn" class="btn btn-warning" disabled>
+                    <i class="fas fa-door-open"></i> Check Out
+                </button>
+            </div>
+            <div id="todayStatus" class="today-status">
+                <div class="status-message">
+                    <div class="status-icon">
+                        <i class="far fa-clock"></i>
+                    </div>
+                    <div>
+                        <div class="status-title">Ready to check in</div>
+                        <div class="status-time">Today's status will appear here</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="far fa-calendar-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="statTotalDays">0</div>
+                    <div class="stat-label">Total Days</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="statCompletedDays">0</div>
+                    <div class="stat-label">Completed Days</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="far fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="statTotalHours">0.0</div>
+                    <div class="stat-label">Total Hours</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-value" id="statAvgHours">0.0</div>
+                    <div class="stat-label">Avg Hours/Day</div>
+                </div>
+            </div>
+        </div>
+
+        <section class="filters">
+            <h2>Filter Records</h2>
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label for="filterDate"><i class="far fa-calendar"></i> Date</label>
+                    <input type="date" id="filterDate" class="form-control">
+                </div>
+                <div class="filter-group">
+                    <label for="filterStatus"><i class="fas fa-filter"></i> Status</label>
+                    <select id="filterStatus" class="form-control">
+                        <option value="all">All Status</option>
+                        <option value="Present">Present</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>&nbsp;</label>
+                    <button id="refreshBtn" class="btn btn-outline w-full">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="table-container">
+            <div class="table-header">
+                <h2><i class="fas fa-history"></i> Attendance Records</h2>
+                <div class="table-actions">
+                    <span class="text-sm text-muted" id="recordCount">0 records found</span>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><i class="far fa-calendar"></i> Date</th>
+                            <th><i class="fas fa-sign-in-alt"></i> Check In</th>
+                            <th><i class="fas fa-sign-out-alt"></i> Check Out</th>
+                            <th><i class="far fa-clock"></i> Working Hours</th>
+                            <th><i class="fas fa-info-circle"></i> Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTableBody">
+                        <tr>
+                            <td colspan="5" class="text-center py-4">
+                                <div class="flex flex-col items-center justify-center py-8 text-gray-500">
+                                    <i class="fas fa-spinner fa-spin text-2xl mb-2"></i>
+                                    <p>Loading attendance records...</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Include config first -->
+<!-- Include auth.js for authentication -->
+<script src="auth.js"></script>
+<!-- Main application script -->
+<script src="employee-app-new.js"></script>
+</body>
+</html>
